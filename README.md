@@ -1,25 +1,58 @@
-# 清账 Ultra（SwiftUI 原生 iOS App）
+# 清账 Ultra · 原生 iOS 版（QingZhang Ultra for iOS）
 
-真正的 **iPhone 原生应用**（SwiftUI + SwiftData + Apple Vision + WidgetKit + ActivityKit + AppIntents），**0 元免费开源**，无需支付苹果开发者年费，直接托管在 GitHub 即可免费安装到 iPhone。
+[https://img.shields.io/badge/iOS-17.0%2B-000000?logo=apple]
+[https://img.shields.io/badge/SwiftUI-5.9-F05138?logo=swift]
+[https://img.shields.io/badge/Data-100%25%20Local-10B981]
+[https://img.shields.io/badge/License-MIT-6366F1]
 
-## 为什么是真·原生应用？
-- **SwiftData 原生数据库**：纯本机持久化存储，离线极速读写。
-- **Apple Vision 离线 OCR + 原生 AppIntents**：配合 iPhone「轻点背面」快捷指令，后台直接识别付款截图并跨渠道 30 分钟自动防重，不污染相册。
-- **真·WidgetKit 桌面 & 锁屏小组件**：原生支持小号（2×2）、中号（4×2）、锁屏矩形组件，昼夜自适应。
-- **真·ActivityKit 灵动岛实况**：原生驱动 iPhone 灵动岛显示今日花费与安全额度。
-- **Swift Charts + 金融学模型 + 24h 冷静期 + 正则规则引擎 + BYOK AI 财务顾问**。
+> **一款专为 iPhone 打造的开源原生记账应用（SwiftUI + SwiftData + Apple Vision + WidgetKit + ActivityKit）**  
+> 彻底解决 **微信支付 / 支付宝 / 银行卡跨渠道重复记账** 痛点，**0 元免费开源**，无需服务器、无需登录、无需 \$99 苹果开发者账号即可安装到 iPhone。
 
-## 两种 0 元免费安装到 iPhone 的方法
+---
 
-### 方式一：用你自己的 Mac + 免费 Xcode 直接真机安装（最推荐）
+## 这款软件能帮你做什么？
+
+平时用微信或支付宝绑卡付款，同一笔消费经常同时出现在「微信/支付宝账单」和「银行卡扣款记录」里；手动记账又总是忘。**清账 Ultra** 把自动捕获、智能防重、理性消费拦截和金融分析全部做进了原生 iPhone App：
+
+### 1. 自动记账与 30 分钟跨渠道智能防重
+- **敲背面截屏自动入账（AppIntents + Apple Vision）**：配合 iPhone「轻点背面」快捷指令，结账后轻敲手机背面两下，后台直接调用苹果本地 **Vision** 框架离线 OCR 识别金额、商户、渠道与资金来源，全程不联网、不污染系统相册。
+- **渠道与资金来源分离**：清楚区分「支付渠道（微信支付 / 支付宝 / 银行卡 / Apple Pay）」与「真实扣款账户（招行卡 / 建行卡 / 微信零钱 / 花呗等）」。
+- **30 分钟自动防重合并**：短时间内不同渠道识别到同一金额时，自动识别并拦截合并，标记「已防重」，账本绝不重复统计。
+- **一句话极速记账 & 外币折算**：在首页输入如 `星巴克 38.5 微信 招行卡` 或 `ChatGPT $20` 即可秒级解析入账，内置 USD / HKD / EUR / JPY / TWD 自动折算。
+
+### 2. 真·iPhone 原生桌面小组件与灵动岛
+- **WidgetKit 原生桌面 & 锁屏小组件**：支持小号（2×2）、中号（4×2）桌面卡片与锁屏矩形组件，实时展示今日支出、本月结余与今日安全额度，昼夜模式自动切换，轻点组件直达记一笔。
+- **ActivityKit 原生灵动岛实况**：一键开启灵动岛预算监控，胶囊态显示今日消费，长按展开查看日安全额度与预算进度，并可快捷跳转记账。
+- **三态外观自适应**：支持「跟随系统 / 陶瓷白天 / 黑金暗夜」自由切换，搭配黑金液态玻璃总览卡片与数字滚动过渡动画。
+
+### 3. 多账本、消费冷静期与正则规则引擎
+- **多账本空间切换**：支持「全部 / 个人 / 家庭共享 / 旅行AA」一键切换与独立统计。
+- **24 小时消费冷静期守卫**：遇到非刚需冲动消费时，在记账页一键放入「24h 冷静清单」；冷静后决定不买可记为「累计省下金额」，确认需要再一键转正入账。
+- **自定义正则 / 关键词自动规则引擎**：预置咖啡饮品、通勤、日用采购等规则，支持自由增删正则表达式与开关控制，后续截屏或快记命中即自动归类并打标签。
+
+### 4. Swift Charts 金融模型 & BYOK AI 财务顾问
+- **原生 Swift Charts 可视化**：直观展示各分类真实消费分布。
+- **月末现金流预测 & FIRE 4% 目标**：按当前日均消耗速度推演月末总支出，并自动测算年支出 × 25 的 FIRE 财务自由目标与冷静期累计省钱成果。
+- **自由接入 AI 财务顾问（BYOK）**：内置 **DeepSeek、Google Gemini、OpenAI、通义千问** 快捷预设，支持填入任意 OpenAI 兼容接口；API Key 仅保存在本机，不填 Key 也可体验本地离线财务诊断。
+- **纯文本复式账本导出**：支持一键导出标准 **`.beancount`** 格式，无缝衔接专业财务生态。
+
+---
+
+## 应用四大核心页面一览
+
+| 标签页 | 核心功能 |
+| :--- | :--- |
+| **明细** | 黑金总览卡片、多账本空间切换、一句话极速记账、相册截图离线 OCR、跨渠道防重流水列表 |
+| **统计** | Swift Charts 分类图表、月末现金流预测、4% 法则 FIRE 目标、冷静期省钱统计 |
+| **冷静&规则** | 24h 冲动消费冷静清单（放弃购买/转正入账）、自定义正则自动分类规则引擎 |
+| **AI与设置** | BYOK AI 财务顾问对话与端口配置、原生灵动岛开关、昼夜主题、月度预算、Beancount 导出 |
+
+---
+
+## 0 元免费安装到 iPhone
+
+### 方式一：用 Mac + 免费 Xcode 直接真机安装（最推荐）
 1. 在 Mac App Store 免费安装 **Xcode**。
-2. 下载本仓库，在终端进入目录运行：
+2. 下载本仓库，在终端进入项目文件夹运行：
    ```bash
    bash scripts/setup_xcode.sh
-   ```
-3. 在打开的 Xcode 中选中 `QingZhangUltra` 和 `QingZhangWidget` 两个 Target → **Signing & Capabilities** → Team 选择你自己的免费 Apple ID，把 Bundle Identifier 稍微改个独一无二的名字（如 `com.你的名字.qingzhang`）。
-4. 用数据线连上 iPhone，点击左上角 **▶ Run** 即可直接装进手机！
-
-### 方式二：无 Mac / 分享给别人安装（GitHub Actions 自动打包 `.ipa`）
-1. 把本仓库推送到公开的 GitHub 仓库后，顶部 **Actions** 会自动免费调用云端 macOS 机器编译出 `QingZhangUltra-unsigned.ipa`。
-2. 任何人在 **Actions → Artifacts** 下载这个 `.ipa` 安装包，用免费工具 **AltStore / SideStore / Sideloadly** 自签即可安装到 iPhone（无需 $99/年 苹果开发者账号）。
